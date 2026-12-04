@@ -1,0 +1,167 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType Condition="'$(RuntimeIdentifier)' == 'win-x64'">WinExe</OutputType>
+    <OutputType Condition="'$(RuntimeIdentifier)' != 'win-x64'">Exe</OutputType>
+
+    <TargetFramework>net10.0</TargetFramework>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <SelfContained Condition="'$(Configuration)' == 'Release'">true</SelfContained>
+
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <PackageReference Include="Avalonia"
+                      Version="12.1.3" />
+
+    <PackageReference Include="Avalonia.Desktop"
+                      Version="12.1.3" />
+
+    <PackageReference Include="Avalonia.Themes.Fluent"
+                      Version="12.1.3" />
+
+    <PackageReference Include="Avalonia.Fonts.Inter"
+                      Version="12.1.3" />
+
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport"
+                      Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+
+    <PackageReference Include="CommunityToolkit.Mvvm"
+                      Version="8.4.2" />
+
+    <PackageReference Include="Microsoft.Playwright"
+                      Version="1.63.0" />
+
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+
+    <Content Include="tools\windows\ffmpeg.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <Content Include="tools\windows\ffprobe.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <Content Include="tools\windows\yt-dlp.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <Content Include="tools\windows\deno.exe"
+             Condition="Exists('tools\windows\deno.exe')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <Content Include="tools\windows\LICENSE">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64'">
+
+    <Content Include="tools\linux\ffmpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <Content Include="tools\linux\ffprobe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <Content Include="tools\linux\yt-dlp_linux">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <Content Include="tools\linux\THIRD_PARTY_LICENSES.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+  </ItemGroup>
+
+  <Target Name="CopyWindowsTools"
+          AfterTargets="Publish"
+          Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+
+    <MakeDir Directories="$(PublishDir)tools\windows" />
+
+    <Copy SourceFiles="tools\windows\ffmpeg.exe"
+          DestinationFolder="$(PublishDir)tools\windows"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="tools\windows\ffprobe.exe"
+          DestinationFolder="$(PublishDir)tools\windows"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="tools\windows\yt-dlp.exe"
+          DestinationFolder="$(PublishDir)tools\windows"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="tools\windows\deno.exe"
+          DestinationFolder="$(PublishDir)tools\windows"
+          SkipUnchangedFiles="true"
+          Condition="Exists('tools\windows\deno.exe')" />
+
+    <Copy SourceFiles="tools\windows\LICENSE"
+          DestinationFolder="$(PublishDir)tools\windows"
+          SkipUnchangedFiles="true" />
+
+  </Target>
+
+
+  <Target Name="CopyLinuxTools"
+          AfterTargets="Publish"
+          Condition="'$(RuntimeIdentifier)' == 'linux-x64'">
+
+    <MakeDir Directories="$(PublishDir)tools\linux" />
+
+    <Copy SourceFiles="tools\linux\ffmpeg"
+          DestinationFolder="$(PublishDir)tools\linux"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="tools\linux\ffprobe"
+          DestinationFolder="$(PublishDir)tools\linux"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="tools\linux\yt-dlp_linux"
+          DestinationFolder="$(PublishDir)tools\linux"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="tools\linux\THIRD_PARTY_LICENSES.txt"
+          DestinationFolder="$(PublishDir)tools\linux"
+          SkipUnchangedFiles="true" />
+
+  </Target>
+
+
+</Project>

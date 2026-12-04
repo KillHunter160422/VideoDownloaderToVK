@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<Obfuscator>
+
+  <!-- Входная папка -->
+  <Var name="InPath"
+       value=".\publish\win-x64" />
+
+  <!-- Выходная папка -->
+  <Var name="OutPath"
+       value=".\publish\obfuscated" />
+
+
+  <!-- ======================================================= -->
+  <!-- Переименование                                          -->
+  <!-- ======================================================= -->
+
+  <Var name="RenameProperties"
+       value="true" />
+
+  <Var name="RenameEvents"
+       value="true" />
+
+  <Var name="RenameFields"
+       value="true" />
+
+  <Var name="KeepPublicApi"
+       value="false" />
+
+  <Var name="HidePrivateApi"
+       value="true" />
+
+
+  <!-- ======================================================= -->
+  <!-- Основная DLL                                             -->
+  <!-- ======================================================= -->
+
+  <Module file="$(InPath)\VideoDownloader.dll" />
+
+
+  <!-- ======================================================= -->
+  <!-- НЕ ОБФУСКИРУЕМ                                           -->
+  <!-- ======================================================= -->
+
+  <!-- Avalonia ViewModels -->
+  <SkipNamespace name="VideoDownloader.ViewModels" />
+
+  <!-- Avalonia Views / XAML -->
+  <SkipNamespace name="VideoDownloader.Views" />
+
+  <!-- Модели могут использоваться сериализацией -->
+  <SkipNamespace name="VideoDownloader.Models" />
+
+</Obfuscator>

@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:VideoDownloader.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:VideoDownloader.ViewModels"
+             x:Class="VideoDownloader.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             x:Name="Root">
+            <DockPanel Margin="20">
+                <Button Content="Назад"
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Bottom"
+                    BorderBrush="#bd4ee5"
+                    BorderThickness="2"
+                    FontWeight="Bold"
+                    FontStyle="Oblique"
+                    Background="#e3a843" Margin="-20,0,10,-20"
+                    Command="{Binding OpenHomeCommand}" />
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="15" Margin="0, 0, 0, 15">
+                    <Button x:Name="AddResource" Classes="image-btn"  Command="{Binding AddBindingCommand }">
+                        <Image Source="avares://VideoDownloader/Assets/Add.png"
+                               Width="80"
+                               Height="80" />
+                    </Button>
+                                                        <Button x:Name="SaveButton" Command="{Binding $parent[UserControl].((vm:SettingsViewModel)DataContext).SaveConfigCommand}"
+                                        Content="Сохранить"
+                                        BorderBrush="BlueViolet"
+                                        Background="OrangeRed"
+                                        Width="100"
+                                        Height="80"
+                                        FontStyle="Italic"
+                                        Padding="10,28,0,0"
+                                        />
+                    <Border Background="#2E7D32"    
+                            CornerRadius="5" 
+                            Padding="12,8" 
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding IsStatusVisible}" >
+                        <TextBlock Text="{Binding StatusMessage}" 
+                                Foreground="White" 
+                                FontWeight="SemiBold" 
+                                VerticalAlignment="Center" />
+                    </Border>
+                </StackPanel>
+               
+            <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding Bindings}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ChannelBindingViewModel">
+                            <Border Background="#2B2B2B" 
+                                CornerRadius="1" 
+                                Padding="2" 
+                                Margin="0,0,0,10">
+                            <Grid RowDefinitions="60, 100, *" Background="#dce1e6">
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Background="#626d7a">
+                                    <Image Source="avares://VideoDownloader/Assets/VK.png"
+                                        Width="90"
+                                        Height="90" />
+                                    <TextBox Width="150" Height="45" Text="{Binding VkGroupId}" MaxLength="10" Padding="12,10" PlaceholderText="123456789" Margin="0,0,50,0" />
+                                    <Image Source="avares://VideoDownloader/Assets/YTS.png"
+                                        Width="80"
+                                        Height="80"
+                                    />
+                                    <Button x:Name="ImageClick" Classes="image-btn" Margin="15">
+                                        <Image Source="avares://VideoDownloader/Assets/plus.png"
+                                        Width="50"
+                                        Height="50" />
+                                        <Button.Flyout>
+                                            <Flyout Placement="BottomEdgeAlignedLeft">
+                                                <Border Background="#2B2D30" Padding="15" CornerRadius="8" Width="300">
+                                                    <StackPanel  Spacing="10">
+                                                        <TextBlock Text="Каналы Youtube(ID)"
+                                                            Foreground="White"
+                                                            FontWeight="Bold"
+                                                            FontSize="15" />
+                                                        <Grid ColumnDefinitions="*, auto">
+                                                            <TextBox Grid.Column="0" 
+                                                                Text="{Binding NewYoutubeChannelId}" 
+                                                                PlaceholderText="ID канала "/>
+                                                            <Button Grid.Column="1"
+                                                                    Content="+"
+                                                                    Command="{Binding AddYoutubeChannelCommand}"
+                                                                    Margin="5,0,0,0"
+                                                                    Background="#4CAF50"
+                                                                    Foreground="AntiqueWhite" />
+                                                        </Grid>
+                                                    <ScrollViewer MaxHeight="150">
+                                                        <ItemsControl ItemsSource="{Binding YoutubeChannelIds}">
+                                                            <ItemsControl.ItemTemplate>
+                                                               
+                                                                <DataTemplate x:DataType="x:String">
+                                                                    <Grid ColumnDefinitions="*, auto" Margin="0,3">
+                                                                        <TextBlock Grid.Column="0"
+                                                                                Text="{Binding}"
+                                                                                Foreground="#DDD"
+                                                                                VerticalAlignment="Center" />
+                                                                        
+                                                                        <Button Grid.Column="1"
+                                                                                Content="❌"
+                                                                                Command="{Binding $parent[Border].((vm:ChannelBindingViewModel)DataContext).MoveYoutubeChannelCommand}"
+                                                                                CommandParameter="{Binding}"
+                                                                                Background="#D2FF0000" />
+                                                                    </Grid>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </ScrollViewer>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Flyout>
+                                        </Button.Flyout>
+                                    </Button>
+                                    <Button Grid.Column="1"
+                                        Classes="image-btn"
+                                        Command="{Binding #Root.DataContext.MoveBindingCommand}"
+                                        CommandParameter="{Binding}">
+                                        <Image Source="avares://VideoDownloader/Assets/del.png" />
+                                        </Button>
+                                </StackPanel> 
+                
+                            </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>  
+            </ScrollViewer>
+</DockPanel>
+</UserControl>
